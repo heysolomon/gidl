@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { DocsSidebar } from "@/components/docs-sidebar";
 import { CommandMenu } from "@/components/command-menu";
 import {
@@ -41,6 +42,7 @@ export default function DocsLayout({
         <DocsSidebar items={items} />
         <SidebarInset>
           <div className="max-w-7xl mx-auto w-full px-6 pt-6">{children}</div>
+          <SiteFooter className="mt-auto max-w-7xl mx-auto px-6" />
         </SidebarInset>
       </div>
     </SidebarProvider>

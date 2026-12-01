@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import { ComponentGridCard } from "@/components/component-grid-card";
 import { getDocsNavItems } from "@/lib/registry-meta";
 
@@ -47,28 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Peerlist badge */}
-      <section className="flex justify-center px-6 pb-16">
-        <a
-          href="https://peerlist.io/heysolomon/project/gidl"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-block"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://peerlist.io/api/v1/projects/embed/PRJHJKNO6EKEPB66MCMELA7AGJ7DN7?showUpvote=true&theme=light"
-            alt="Gidl on Peerlist"
-            className="h-18 w-auto block dark:hidden"
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="https://peerlist.io/api/v1/projects/embed/PRJHJKNO6EKEPB66MCMELA7AGJ7DN7?showUpvote=true&theme=dark"
-            alt="Gidl on Peerlist"
-            className="h-18 w-auto hidden dark:block"
-          />
-        </a>
-      </section>
+      <SiteFooter className="mx-auto max-w-7xl px-4 sm:px-6" />
     </div>
   );
 }

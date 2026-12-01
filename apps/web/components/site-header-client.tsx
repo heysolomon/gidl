@@ -1,8 +1,6 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { Sun, Moon } from "lucide-react";
-import { useTheme } from "next-themes";
 import { GidlLogo } from "@/components/logo";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
@@ -20,7 +18,7 @@ function GitHubIcon({ className }: { className?: string }) {
   );
 }
 
-function XIcon({ className }: { className?: string }) {
+export function XIcon({ className }: { className?: string }) {
   return (
     <svg
       className={className}
@@ -68,8 +66,6 @@ export function SiteHeaderClient({
   /** use-gidl's npm downloads over the last month, or null if npm didn't answer. */
   monthlyDownloads: number | null;
 }) {
-  const { theme, setTheme } = useTheme();
-
   return (
     <header className="w-full h-[var(--header-height,4.25rem)]">
       <div
@@ -97,22 +93,6 @@ export function SiteHeaderClient({
               />
             </>
           )}
-          <button
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            className="w-7 h-7 flex cursor-pointer items-center justify-center rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
-            aria-label="Toggle theme"
-          >
-            <Sun className="w-[14px] h-[14px] hidden dark:block" />
-            <Moon className="w-[14px] h-[14px] block dark:hidden" />
-          </button>
-          <a
-            href="https://x.com/heysolomon"
-            target="_blank"
-            rel="noreferrer"
-            className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
-          >
-            <XIcon className="w-[14px] h-[14px]" />
-          </a>
           {monthlyDownloads !== null && (
             <a
               href="https://www.npmjs.com/package/use-gidl"
