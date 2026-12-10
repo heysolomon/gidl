@@ -193,21 +193,67 @@ textarea,
     }
 }
 
-/* Homepage skeletons — a single ramp of design-system neutrals, solid so a
-   shade looks the same on every surface. Every skeleton draws from these four
-   steps and nothing else. */
+/* Homepage skeletons. Each skeleton tags its parts with `data-sk` (surface,
+   image, pill, track, well, rule) and takes its look from here, so a skeleton
+   never sets its own colors. Surfaces and image stand-ins sit raised: a 1px
+   edge drawn as a spread shadow (so nothing shifts by 1px), a soft drop shadow
+   and a faint top-to-bottom gradient. Bars are the muted foreground at 40%
+   (strong) and 20% (soft); tracks and wells are inset areas at 8%. */
 .component-grid {
-    --sk-fill: var(--muted);
-    --sk-soft: var(--color-neutral-200);
-    --sk-strong: var(--color-neutral-300);
-    /* No darker than strong in light mode: neutral-400 read as a dark gray
-       against the rest of the system. The active item is shown by its pill. */
-    --sk-active: var(--color-neutral-300);
+    --sk-panel: var(--background);
+    --sk-surface: var(--background);
+    --sk-surface-end: color-mix(in srgb, var(--sk-surface) 99%, black);
+    --sk-edge: color-mix(in srgb, black 7%, transparent);
+    --sk-lift: 0 1px 0 rgb(0 0 0 / 0.04), 0 4px 6px -1px rgb(0 0 0 / 0.05),
+        0 2px 4px -2px rgb(0 0 0 / 0.05);
+    /* Under surfaces, so gaps cut into one (Icon Picker's swatches) match it. */
+    --sk-fill: var(--sk-surface);
+    --sk-strong: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+    --sk-soft: color-mix(in srgb, var(--muted-foreground) 20%, transparent);
+    --sk-well: color-mix(in srgb, var(--muted-foreground) 8%, transparent);
+    /* No accent in light mode: the active item is only a step stronger. */
+    --sk-active: var(--sk-strong);
+    --sk-icon: color-mix(in srgb, var(--muted-foreground) 88%, transparent);
 }
 
+/* Dark mode sits the panel just off the page color, so surfaces can step
+   lighter than it, and the one active marker in each skeleton takes the
+   primary color. */
 .dark .component-grid {
-    --sk-fill: var(--muted);
-    --sk-soft: var(--color-neutral-800);
-    --sk-strong: var(--color-neutral-700);
-    --sk-active: var(--color-neutral-600);
+    --sk-panel: color-mix(
+        in srgb,
+        var(--color-neutral-900) 70%,
+        var(--color-neutral-950)
+    );
+    --sk-surface: color-mix(in srgb, var(--sk-panel), white 6%);
+    --sk-surface-end: color-mix(in srgb, var(--sk-panel), white 4%);
+    --sk-edge: color-mix(in srgb, white 5%, transparent);
+    --sk-lift: inset 0 1px 0 rgb(255 255 255 / 0.04),
+        0 4px 6px -1px rgb(0 0 0 / 0.25), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+    --sk-active: var(--primary);
+}
+
+.component-grid [data-sk="panel"] {
+    background-color: var(--sk-panel);
+}
+
+/* Outlines inside the panel, like Sidebar List's frame, go softer. */
+.component-grid [data-sk="panel"] > * {
+    --border: var(--sk-edge);
+}
+
+.component-grid [data-sk="surface"],
+.component-grid [data-sk="pill"],
+.component-grid [data-sk="image"] {
+    background: linear-gradient(var(--sk-surface), var(--sk-surface-end));
+    box-shadow: 0 0 0 1px var(--sk-edge), var(--sk-lift);
+}
+
+.component-grid [data-sk="track"],
+.component-grid [data-sk="well"] {
+    background-color: var(--sk-well);
+}
+
+.component-grid [data-sk="rule"] {
+    background-color: var(--sk-edge);
 }

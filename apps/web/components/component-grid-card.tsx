@@ -49,7 +49,10 @@ export function ComponentGridCard({
           {description ? stripMarkdownLinks(description) : null}
         </p>
       </div>
-      <div className="pointer-events-none relative -m-px flex min-h-55 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-background bg-clip-padding [clip-path:inset(-1rem_1px_1px_1px_round_calc(var(--radius-2xl)-1px))]">
+      <div
+        data-sk="panel"
+        className="pointer-events-none relative -m-px flex min-h-55 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-background bg-clip-padding [clip-path:inset(-1rem_1px_1px_1px_round_calc(var(--radius-2xl)-1px))]"
+      >
         <div className="flex flex-1 items-center justify-center p-6 px-8">
           <div className="flex w-full justify-center">
             <ComponentSkeleton name={name} />

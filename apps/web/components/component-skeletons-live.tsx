@@ -13,8 +13,10 @@ import Matter from "matter-js";
 import { Bar } from "@/components/skeleton-primitives";
 import { cn } from "@/lib/utils";
 
-// Wireframe previews for the homepage grid: flat mini-cards and pill bars, all
-// in the `--sk-*` neutral ramp from globals.css. Each runs its real component's own
+// Wireframe previews for the homepage grid: raised mini-cards and pill bars.
+// `data-sk` names each element's role (surface, image, track, pill, well, rule),
+// and globals.css gives each role its look from the `--sk-*` tokens, so the look
+// can change without touching the motion. Each runs its real component's own
 // motion values at wireframe size, walked through on card hover — keep them in
 // step with packages/ui/src/registry/components.
 
@@ -108,10 +110,12 @@ export function AnimatedTabsSkeleton() {
   return (
     <div ref={ref} className="flex w-44 flex-col items-center gap-2.5">
       <div
+        data-sk="track"
         className="relative flex rounded-full bg-(--sk-fill)"
         style={{ padding: TAB_LIST_INSET }}
       >
         <motion.span
+          data-sk="pill"
           className="absolute top-1 bottom-1 left-1 rounded-full bg-(--sk-soft)"
           initial={false}
           animate={{ x: tab.x, width: tab.width }}
@@ -142,7 +146,7 @@ export function AnimatedTabsSkeleton() {
             className={cn("transition-[width] duration-300", panel.line)}
           />
         </div>
-        <div className="h-16 rounded-[14px] bg-(--sk-fill)" />
+        <div data-sk="surface" className="h-16 rounded-[14px] bg-(--sk-fill)" />
       </div>
     </div>
   );
@@ -189,6 +193,7 @@ export function AgentationToolbarSkeleton() {
           filter: open ? "blur(0)" : "blur(5px)",
           transformOrigin: "bottom right",
         }}
+        data-sk="surface"
         className="absolute right-1 bottom-11 flex w-[150px] flex-col gap-2.5 rounded-2xl bg-(--sk-fill) p-3"
       >
         <Bar className="w-12" />
@@ -199,7 +204,10 @@ export function AgentationToolbarSkeleton() {
           </div>
         ))}
       </div>
-      <div className="flex h-9 w-full items-center justify-center rounded-full bg-(--sk-fill)">
+      <div
+        data-sk="surface"
+        className="flex h-9 w-full items-center justify-center rounded-full bg-(--sk-fill)"
+      >
         <div className="flex shrink-0 items-center gap-1">
           {TOOLBAR_SLOTS.map((slot, i) => (
             <div key={i} className="flex items-center gap-1">
@@ -261,6 +269,7 @@ function GalleryCard({
 
   return (
     <motion.li
+      data-sk="image"
       style={{ width, borderRadius: cqw(RADIUS) }}
       className="h-full shrink-0 bg-(--sk-fill)"
     />
@@ -287,7 +296,9 @@ export function ExpandingGallerySkeleton() {
         containerType: "inline-size",
         aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}`,
       }}
-      className="-mx-8 w-[calc(100%+4rem)] shrink-0 overflow-hidden"
+      // Clipped sideways only: clipping all round would cut the cards' raised
+      // edge off at the top and bottom.
+      className="-mx-8 w-[calc(100%+4rem)] shrink-0 overflow-x-clip"
     >
       <motion.ul
         style={{ x, gap: cqw(GAP), paddingInline: cqw(INSET) }}
@@ -301,15 +312,14 @@ export function ExpandingGallerySkeleton() {
   );
 }
 
-// A stand-in for a photo: a flat tile, like the Expanding Gallery cards. These
-// overlap, so a ring in the card's own background keeps each edge readable.
+// A stand-in for a photo: a plain raised tile, like the Expanding Gallery
+// cards. Its edge keeps overlapping cards apart, and it's opaque so they don't
+// show through each other.
 function ImageCard({ className }: { className?: string }) {
   return (
     <div
-      className={cn(
-        "rounded-xl bg-(--sk-fill) ring-1 ring-background",
-        className
-      )}
+      data-sk="image"
+      className={cn("rounded-xl bg-(--sk-fill)", className)}
     />
   );
 }
@@ -537,8 +547,11 @@ export function SidebarListSkeleton() {
       ref={ref}
       className="relative h-[168px] w-56 shrink-0 overflow-hidden rounded-2xl border border-border"
     >
-      <div className="absolute inset-y-1 left-1 w-[148px] rounded-xl bg-(--sk-fill)">
-        <div className="flex items-center justify-end gap-1 p-1.5 text-(--sk-active)">
+      <div
+        data-sk="surface"
+        className="absolute inset-y-1 left-1 w-[148px] rounded-xl bg-(--sk-fill)"
+      >
+        <div className="flex items-center justify-end gap-1 p-1.5 text-(--sk-icon)">
           <span className="flex size-5 shrink-0 items-center justify-center">
             <Plus className="size-3" />
           </span>
@@ -548,10 +561,12 @@ export function SidebarListSkeleton() {
         </div>
         <div className="relative mx-1">
           <span
+            data-sk="well"
             style={{ height: SIDEBAR_ROW_HEIGHT }}
             className="absolute inset-x-0 top-0 rounded-lg bg-(--sk-soft)"
           />
           <motion.span
+            data-sk="well"
             initial={false}
             style={{ y: hoverY, height: SIDEBAR_ROW_HEIGHT }}
             animate={{ opacity: step > 0 ? 1 : 0 }}
@@ -846,7 +861,11 @@ export function NoResultsSkeleton() {
           className={cn("mt-3 grid grid-cols-3 gap-1", message)}
         >
           {Array.from({ length: 6 }, (_, index) => (
-            <span key={index} className="h-3 w-9 rounded-full bg-(--sk-fill)" />
+            <span
+              key={index}
+              data-sk="well"
+              className="h-3 w-9 rounded-full bg-(--sk-fill)"
+            />
           ))}
         </div>
         {Array.from({ length: NR_COUNT }, (_, index) => (
@@ -855,9 +874,10 @@ export function NoResultsSkeleton() {
             ref={(element) => {
               tileRefs.current[index] = element;
             }}
+            data-sk="image"
             style={{ width: NR_TILE, height: NR_TILE }}
             className={cn(
-              "absolute top-0 left-0 rounded-[3px] bg-(--sk-fill) ring-1 ring-background transition-opacity duration-200 ease-out",
+              "absolute top-0 left-0 rounded-[3px] bg-(--sk-fill) transition-opacity duration-200 ease-out",
               step === 0 && "opacity-0"
             )}
           />
@@ -881,13 +901,17 @@ const IP_EASE = "cubic-bezier(0.45, 0, 0.25, 1)";
 // Hover: the selection moves to another swatch and the new shade wipes down
 // the icon grid, as the real one's colour does. It's
 // the one skeleton that changes shade across many elements, because that sweep
-// is the whole component; it stays inside the gray ramp.
+// is the whole component; it sweeps to the active shade.
 export function IconPickerSkeleton() {
   const { ref, step } = useCardWalk(1);
   const active = step === 0 ? 0 : 6;
 
   return (
-    <div ref={ref} className="w-48 shrink-0 rounded-xl bg-(--sk-fill) p-2.5">
+    <div
+      ref={ref}
+      data-sk="surface"
+      className="w-48 shrink-0 rounded-xl bg-(--sk-fill) p-2.5"
+    >
       <div className="flex items-center gap-1.5">
         <span className="size-3.5 rounded-[4px] bg-(--sk-soft)" />
         <Bar className="w-14" />
@@ -907,7 +931,7 @@ export function IconPickerSkeleton() {
           />
         ))}
       </div>
-      <div className="mt-2.5 h-px bg-background" />
+      <div data-sk="rule" className="mt-2.5 h-px bg-background" />
       <div className="mt-2.5 grid grid-cols-12 gap-y-1.5">
         {Array.from({ length: IP_COLUMNS * IP_ROWS }, (_, index) => {
           const row = Math.floor(index / IP_COLUMNS);
