@@ -197,19 +197,23 @@ textarea,
    image, pill, track, well, rule) and takes its look from here, so a skeleton
    never sets its own colors. Surfaces and image stand-ins sit raised: a 1px
    edge drawn as a spread shadow (so nothing shifts by 1px), a soft drop shadow
-   and a faint top-to-bottom gradient. Bars are the muted foreground at 40%
-   (strong) and 20% (soft); tracks and wells are inset areas at 8%. */
+   and a top-to-bottom gradient. Bars are the muted foreground (35% strong and
+   16% soft in light mode, 40% and 20% in dark); tracks and wells are inset
+   areas at 8%. */
 .component-grid {
     --sk-panel: var(--background);
     --sk-surface: var(--background);
-    --sk-surface-end: color-mix(in srgb, var(--sk-surface) 99%, black);
-    --sk-edge: color-mix(in srgb, black 7%, transparent);
-    --sk-lift: 0 1px 0 rgb(0 0 0 / 0.04), 0 4px 6px -1px rgb(0 0 0 / 0.05),
-        0 2px 4px -2px rgb(0 0 0 / 0.05);
+    /* Light mode keeps the page color behind the skeletons, so depth comes
+       from shading: a visible gradient, a darker bottom edge as if lit from
+       above, and a soft shadow tucked under the surface. */
+    --sk-surface-end: color-mix(in srgb, var(--sk-surface) 96.5%, black);
+    --sk-edge: color-mix(in srgb, black 6%, transparent);
+    --sk-lift: 0 1px 0 color-mix(in srgb, black 9.5%, transparent),
+        0 6px 14px -7px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.08);
     /* Under surfaces, so gaps cut into one (Icon Picker's swatches) match it. */
     --sk-fill: var(--sk-surface);
-    --sk-strong: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
-    --sk-soft: color-mix(in srgb, var(--muted-foreground) 20%, transparent);
+    --sk-strong: color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+    --sk-soft: color-mix(in srgb, var(--muted-foreground) 16%, transparent);
     --sk-well: color-mix(in srgb, var(--muted-foreground) 8%, transparent);
     /* No accent in light mode: the active item is only a step stronger. */
     --sk-active: var(--sk-strong);
@@ -230,6 +234,8 @@ textarea,
     --sk-edge: color-mix(in srgb, white 5%, transparent);
     --sk-lift: inset 0 1px 0 rgb(255 255 255 / 0.04),
         0 4px 6px -1px rgb(0 0 0 / 0.25), 0 2px 4px -2px rgb(0 0 0 / 0.25);
+    --sk-strong: color-mix(in srgb, var(--muted-foreground) 40%, transparent);
+    --sk-soft: color-mix(in srgb, var(--muted-foreground) 20%, transparent);
     --sk-active: var(--primary);
 }
 
